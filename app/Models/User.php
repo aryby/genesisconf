@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
-use App\Models\Mail;
+
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
@@ -83,7 +83,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function sendEmailVerificationNotification(): void
     {
-        Mail::to($this->email)->send(new AccountValidation($this));
+        //sMail::to($this->email)->send(new AccountValidation($this));
     }
 
     public function sendPasswordResetNotification($token): void
