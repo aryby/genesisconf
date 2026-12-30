@@ -8,7 +8,16 @@ use App\Http\Controllers\SubmissionController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\PaperSubmissionFileController;
 
+Route::middleware(['web', 'auth'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::get(
+            '/paper-submissions/{submission}/files/{type}',
+            [PaperSubmissionFileController::class, 'download']
+        )->name('admin.paper-submissions.files.download');
+    });
 Route::get('/', [WelcomeController::class, 'index'])->name('welcome');
 Route::get('/home', [WelcomeController::class, 'index'])->name('home');
 Route::get('/about', [WelcomeController::class, 'about'])->name('about');
